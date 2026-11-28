@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "cmh_tweaks",
+  "version": "${version}",
+  "name": "CMH Tweaks",
+  "description": "Small client fixes for other mods of Create Me a Home: performance patches, Stellarity leather armour textures without CIT, and model rotations at any angle for resource packs made for newer versions. Each patch keeps the mod's behaviour and is skipped when its mod is absent.",
+  "authors": [
+    "Peyrlac"
+  ],
+  "contact": {
+    "homepage": "https://modrinth.com/modpack/create-me-a-home"
+  },
+  "license": "GPL-3.0-only",
+  "environment": "client",
+  "mixins": [
+    "cmh_tweaks.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "1.20.1"
+  }
+}

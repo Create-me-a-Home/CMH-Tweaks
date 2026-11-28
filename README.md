@@ -1,0 +1,35 @@
+# CMH Tweaks
+
+Small client-side fixes for mods of the [Create Me a Home](https://modrinth.com/modpack/create-me-a-home) modpack (Fabric, Minecraft 1.20.1):
+
+- performance patches, such as skipping a second full resource reload at startup;
+- Stellarity leather armour textures without CIT Resewn;
+- model rotations at any angle, for resource packs made for newer Minecraft versions.
+
+Each patch keeps the original mod's behaviour, and is skipped when that mod is absent.
+
+## Supported mods
+
+- **The Aether**, with **Tips**: avoids an unnecessary resource reload when the active pack list has not changed.
+- **Gliders**: avoids searching accessory slots when the entity is on the ground or in water.
+- **Stellarity**: displays its leather armour textures without CIT Resewn, including with Iris shaders.
+
+The model-rotation patch also supports resource packs that use angles outside the vanilla 1.20.1 limits; it is not specific to a mod.
+
+## Building
+
+Requires Java 17.
+
+```
+./gradlew build
+```
+
+The jar is written to `build/libs/`.
+
+## AI notice
+
+AI assistants help with the automation of this project: build, release, test and maintenance scripts, and the checks run before each release. They work under Peyrlac's direction: Peyrlac decides what is made, tests it and validates every change before it is released. The design and the artistic direction are Peyrlac's.
+
+## License
+
+GNU GPL v3, see [LICENSE](LICENSE), with additional terms in [NOTICE](NOTICE): forks must keep the credit and a link to the original, be marked as modified, and never be presented as someone else's work. Made by Peyrlac for the [Create Me a Home](https://modrinth.com/modpack/create-me-a-home) modpack.
