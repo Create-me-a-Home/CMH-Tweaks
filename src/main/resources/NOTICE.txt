@@ -1,0 +1,5 @@
+CMH Tweaks - GNU GPL v3 with additional terms (see LICENSE and NOTICE in the source repository)
+
+Contains no code or assets from the patched mods: the mixins only reorder or skip calls in
+Gliders (vc_gliders, GPL-3.0) and The Aether (aether) at runtime. The leather armour fix points the
+renderer at armour textures that Stellarity ships in its own jar (optifine/cit/*_armor); none are copied.

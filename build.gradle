@@ -1,0 +1,30 @@
+plugins {
+    id 'fabric-loom' version '1.7.4'
+}
+
+version = project.mod_version
+group = 'dev.cmh'
+base { archivesName = 'cmh-tweaks' }
+
+repositories {
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.0'
+    // Patched mods, same versions as the pack (mods/gliders.pw.toml, mods/aether.pw.toml); only the mixin processor reads them.
+    modCompileOnly 'maven.modrinth:gliders:ELhbZNsE'
+    modCompileOnly 'maven.modrinth:aether:d0gCQ3in'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}

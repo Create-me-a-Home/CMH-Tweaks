@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "package": "dev.cmh.tweaks.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "AetherClientMixin",
+    "StellarityLeatherArmorMixin",
+    "GliderUtilMixin",
+    "ModelRotationAngleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}
