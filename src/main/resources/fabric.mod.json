@@ -12,6 +12,11 @@
   },
   "license": "GPL-3.0-only",
   "environment": "client",
+  "entrypoints": {
+    "preLaunch": [
+      "dev.cmh.tweaks.DefaultShaderSettings"
+    ]
+  },
   "mixins": [
     "cmh_tweaks.mixins.json"
   ],

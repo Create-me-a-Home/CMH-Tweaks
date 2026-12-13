@@ -6,7 +6,8 @@
     "AetherClientMixin",
     "StellarityLeatherArmorMixin",
     "GliderUtilMixin",
-    "ModelRotationAngleMixin"
+    "ModelRotationAngleMixin",
+    "ImmersivePanoramasMixin"
   ],
   "injectors": {
     "defaultRequire": 0

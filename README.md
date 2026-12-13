@@ -12,7 +12,10 @@ Each patch keeps the original mod's behaviour, and is skipped when that mod is a
 
 - **The Aether**, with **Tips**: avoids an unnecessary resource reload when the active pack list has not changed.
 - **Gliders**: avoids searching accessory slots when the entity is on the ground or in water.
+- **Immersive Panoramas**: keeps the vanilla background behind screens opened in a world, instead of a blur that flashes with Iris shaders. The title screen panorama is unchanged.
 - **Stellarity**: displays its leather armour textures without CIT Resewn, including with Iris shaders.
+
+Default shader settings: on the first launch, `config/cmh_tweaks/shaderpacks/*.txt` files are copied to `shaderpacks/` when the player has no settings for that shader pack yet. Settings changed in game are never overwritten.
 
 The model-rotation patch also supports resource packs that use angles outside the vanilla 1.20.1 limits; it is not specific to a mod.
 
