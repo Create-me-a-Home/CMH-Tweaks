@@ -22,7 +22,7 @@ Each patch keeps the original mod's behaviour, and is skipped when that mod is a
 
 Default shader settings: on the first launch, `config/cmh_tweaks/shaderpacks/*.txt` files are copied to `shaderpacks/` when the player has no settings for that shader pack yet. Settings changed in game are never overwritten.
 
-Entry fade: when the "Loading terrain" screen closes on the first world of a connection, its last image stays on screen and fades into the world, HUD included, in one second. With Immersive Panoramas and its Align View option, that image is the panorama of the place where you left, seen from where you now stand. Portals, respawns and dimension changes keep the vanilla cut. The fade is off when Smooth Loading Screen is installed, which has its own transition.
+Entry fade: when the "Loading terrain" screen closes on the first world of a connection, its last image stays on screen and fades into the world, HUD included, in one second. When you rejoin the world you left last, Immersive Panoramas with its Align View option makes that image the panorama of the place where you left, seen from where you now stand. Portals, respawns and dimension changes keep the vanilla cut. The fade is off when Smooth Loading Screen is installed, which has its own transition.
 
 The model-rotation patch also supports resource packs that use angles outside the vanilla 1.20.1 limits; it is not specific to a mod.
 

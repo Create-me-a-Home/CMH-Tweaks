@@ -34,23 +34,31 @@ public final class EntryFadeFrame {
             FADE.stop();
             return;
         }
+        int previous = GL11.glGetInteger(GL30.GL_FRAMEBUFFER_BINDING);
         close();
         Framebuffer main = client.getFramebuffer();
         int width = main.textureWidth;
         int height = main.textureHeight;
-        int previous = GL11.glGetInteger(GL30.GL_FRAMEBUFFER_BINDING);
-        frame = new SimpleFramebuffer(width, height, false, MinecraftClient.IS_SYSTEM_MAC);
-        GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.fbo);
-        GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, frame.fbo);
-        GlStateManager._glBlitFrameBuffer(0, 0, width, height, 0, 0, width, height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
-        // the main framebuffer's alpha is not meaningful (vanilla ignores it on screen): make the copy opaque
-        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, frame.fbo);
-        GlStateManager._colorMask(false, false, false, true);
-        GlStateManager._clearColor(0f, 0f, 0f, 1f);
-        GlStateManager._clear(GL11.GL_COLOR_BUFFER_BIT, MinecraftClient.IS_SYSTEM_MAC);
-        GlStateManager._colorMask(true, true, true, true);
-        GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, previous);
-        LOGGER.info("Entry fade started");
+        try {
+            frame = new SimpleFramebuffer(width, height, false, MinecraftClient.IS_SYSTEM_MAC);
+            GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, main.fbo);
+            GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, frame.fbo);
+            GlStateManager._glBlitFrameBuffer(0, 0, width, height, 0, 0, width, height, GL11.GL_COLOR_BUFFER_BIT, GL11.GL_NEAREST);
+            // the main framebuffer's alpha is not meaningful (vanilla ignores it on screen): make the copy opaque
+            GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, frame.fbo);
+            GlStateManager._colorMask(false, false, false, true);
+            GlStateManager._clearColor(0f, 0f, 0f, 1f);
+            GlStateManager._clear(GL11.GL_COLOR_BUFFER_BIT, MinecraftClient.IS_SYSTEM_MAC);
+            LOGGER.info("Entry fade started");
+        } catch (RuntimeException e) {
+            // a framebuffer the driver refuses costs the fade, never the join
+            LOGGER.warn("Entry fade skipped", e);
+            FADE.stop();
+            close();
+        } finally {
+            GlStateManager._colorMask(true, true, true, true);
+            GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, previous);
+        }
     }
 
     /** Called at the end of each frame, after the HUD and screens. */
@@ -62,6 +70,8 @@ public final class EntryFadeFrame {
         if (alpha < 0f || client.world == null) {
             FADE.stop();
             close();
+            // deleting the copy unbinds every framebuffer: give the rest of the frame the main one back
+            client.getFramebuffer().beginWrite(false);
             return;
         }
         Framebuffer main = client.getFramebuffer();
