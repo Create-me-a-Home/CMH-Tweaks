@@ -6,6 +6,9 @@ import com.mojang.blaze3d.systems.VertexSorter;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.SimpleFramebuffer;
+import net.minecraft.client.network.ClientPlayerEntity;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraft.client.render.BufferBuilder;
 import net.minecraft.client.render.BufferRenderer;
 import net.minecraft.client.render.GameRenderer;
@@ -27,6 +30,31 @@ public final class EntryFadeFrame {
     private static SimpleFramebuffer frame;
 
     private EntryFadeFrame() {}
+
+    /**
+     * Sodium's isTerrainRenderComplete means its build queue is empty; the chunks around the player must also have
+     * arrived, or an empty queue only says nothing came in yet.
+     */
+    public static boolean terrainReady(MinecraftClient client) {
+        ClientPlayerEntity player = client.player;
+        ClientWorld world = client.world;
+        if (player == null || world == null) {
+            return true;
+        }
+        if (!client.worldRenderer.isTerrainRenderComplete()) {
+            return false;
+        }
+        int radius = EntryFade.waitRadius(client.options.getClampedViewDistance());
+        ChunkPos center = player.getChunkPos();
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                if (!world.getChunkManager().isChunkLoaded(center.x + dx, center.z + dz)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
 
     /** Called from a client tick: ticks run before the next frame, so the main framebuffer still holds the loading screen. */
     public static void capture(MinecraftClient client) {

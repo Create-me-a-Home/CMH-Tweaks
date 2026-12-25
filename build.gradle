@@ -18,7 +18,7 @@ dependencies {
     // Create (mods/create-fabric.pw.toml): its track network is read for the station markers.
     modCompileOnly 'maven.modrinth:gliders:ELhbZNsE'
     modCompileOnly 'maven.modrinth:aether:d0gCQ3in'
-    modCompileOnly 'maven.modrinth:immersive-panoramas:RjvgWJHM'
+    modCompileOnly 'maven.modrinth:immersive-panoramas:X5JESBhv'
     modCompileOnly 'maven.modrinth:create-fabric:HAqwA6X1'
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'

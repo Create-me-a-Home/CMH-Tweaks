@@ -1,6 +1,9 @@
 package dev.cmh.tweaks.mixin;
 
+import dev.cmh.tweaks.EntryFadeFrame;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.screen.DownloadingTerrainScreen;
+import net.minecraft.client.gui.screen.ProgressScreen;
 import net.minecraft.client.gui.screen.Screen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -17,8 +20,14 @@ import xyz.ersi.immersivepanoramas.client.FrozenWorldRenderer;
 public class ImmersivePanoramasMixin {
     @Inject(method = "usesVanillaBackground", at = @At("HEAD"), cancellable = true)
     private static void cmh$vanillaBackgroundInWorld(Screen screen, CallbackInfoReturnable<Boolean> cir) {
-        if (MinecraftClient.getInstance().world != null && !FrozenWorldRenderer.isSavingScreen(screen)) {
+        if (MinecraftClient.getInstance().world != null && !FrozenWorldRenderer.isSavingScreen(screen)
+                && !isConnectionLoadingScreen(screen)) {
             cir.setReturnValue(true);
         }
+    }
+
+    /** While a connection loads, its screens keep the panorama, which the entry fade then fades into the world. */
+    private static boolean isConnectionLoadingScreen(Screen screen) {
+        return EntryFadeFrame.FADE.isArmed() && (screen instanceof DownloadingTerrainScreen || screen instanceof ProgressScreen);
     }
 }

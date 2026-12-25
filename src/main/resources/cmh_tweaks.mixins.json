@@ -12,7 +12,8 @@
     "XaeroIconsForEmbersAtlasMixin",
     "CreateStationMarkersMixin",
     "EntryFadeClientMixin",
-    "EntryFadeRendererMixin"
+    "EntryFadeRendererMixin",
+    "PanoramaAlignMixin"
   ],
   "injectors": {
     "defaultRequire": 0
