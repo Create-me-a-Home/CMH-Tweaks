@@ -1,6 +1,5 @@
 package dev.cmh.tweaks.mixin;
 
-import dev.cmh.tweaks.AccessoriesSlotCache;
 import dev.cmh.tweaks.EntryFadeFrame;
 import dev.cmh.tweaks.PanoramaAlign;
 import net.fabricmc.loader.api.FabricLoader;
@@ -32,7 +31,6 @@ public abstract class EntryFadeClientMixin {
     @Inject(method = "joinWorld", at = @At("HEAD"))
     private void cmh$armEntryFade(ClientWorld newWorld, CallbackInfo ci) {
         EntryFadeFrame.FADE.onJoinWorld(this.world == null, FabricLoader.getInstance().isModLoaded("smoothloadingscreen"));
-        AccessoriesSlotCache.onTagsChanged();
     }
 
     @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;)V", at = @At("HEAD"))
@@ -48,7 +46,7 @@ public abstract class EntryFadeClientMixin {
         long now = Util.getMeasuringTimeMs();
         // only the close into the world waits: any other screen (server resource pack, disconnect...) goes through
         if (fromTerrainScreen && toWorld && EntryFadeFrame.FADE.isArmed()) {
-            if (EntryFadeFrame.FADE.holdTerrainScreen(EntryFadeFrame.terrainReady(client) && EntryFadeFrame.emiReady(), now)
+            if (EntryFadeFrame.FADE.holdTerrainScreen(EntryFadeFrame.terrainReady(client), now)
                     || EntryFadeFrame.FADE.aligning(PanoramaAlign.targetSpin(client), now)) {
                 ci.cancel();
                 return;

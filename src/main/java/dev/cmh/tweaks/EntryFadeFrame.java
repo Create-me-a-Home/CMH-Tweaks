@@ -3,7 +3,6 @@ package dev.cmh.tweaks;
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.systems.VertexSorter;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gl.Framebuffer;
 import net.minecraft.client.gl.SimpleFramebuffer;
@@ -24,17 +23,11 @@ import org.lwjgl.opengl.GL30;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.invoke.MethodType;
-
 /** Keeps a copy of the last loading-screen frame and draws it over the world while {@link EntryFade} runs. */
 public final class EntryFadeFrame {
     public static final EntryFade FADE = new EntryFade();
     private static final Logger LOGGER = LoggerFactory.getLogger("CMH Tweaks");
     private static SimpleFramebuffer frame;
-    private static MethodHandle emiLoaded;
-    private static boolean emiAbsent;
 
     private EntryFadeFrame() {}
 
@@ -61,30 +54,6 @@ public final class EntryFadeFrame {
             }
         }
         return true;
-    }
-
-    /**
-     * With holdUntilEmiLoaded, the terrain screen also waits for EMI's reload, so its garbage collections happen
-     * behind the loading screen rather than in the world. Off by default; true when EMI is absent or has changed.
-     */
-    public static boolean emiReady() {
-        if (!TweaksConfig.get().holdUntilEmiLoaded() || emiAbsent) {
-            return true;
-        }
-        try {
-            if (emiLoaded == null) {
-                // shortcut: EmiReloadManager is EMI's runtime class, not its API; recheck isLoaded() on EMI updates
-                emiLoaded = MethodHandles.publicLookup().findStatic(Class.forName("dev.emi.emi.runtime.EmiReloadManager"),
-                        "isLoaded", MethodType.methodType(boolean.class));
-            }
-            return (boolean) emiLoaded.invokeExact();
-        } catch (Throwable e) {
-            emiAbsent = true;
-            if (FabricLoader.getInstance().isModLoaded("emi")) {
-                LOGGER.warn("EMI changed: the terrain screen no longer waits for it", e);
-            }
-            return true;
-        }
     }
 
     /** Called from a client tick: ticks run before the next frame, so the main framebuffer still holds the loading screen. */

@@ -3,11 +3,9 @@
 ## 1.2.0
 
 - Joining a world or server: "Loading terrain" now stays until the terrain around the player is built, 15 seconds more at most, so the chunks are no longer seen loading under the fade. With Immersive Panoramas, the connection screens keep its panorama instead of the dirt background; back in the world you left last, the panorama turns to where you look before fading into the world.
-- Weather Glass: the check it runs on every modded block 2 seconds after each join no longer prepares every block model again. The full-cube answers found while the resources load are kept for the session: they come from collision shapes, which resource packs do not change. With MoreCulling and ModernFix, this check froze the game for up to 30 seconds after joining.
-- EMI: a new switch, `holdUntilEmiLoaded` (off by default), keeps "Loading terrain" until EMI has finished loading, 15 seconds more at most.
-- Accessories 1.0.0-beta.49: which slots an item fits is remembered per item until the server sends new tags, instead of being worked out for every slot each time a tooltip is built. With TCLayer, these checks made about 4 GB of short-lived allocations each time EMI loaded its search. Tooltips and slots are unchanged.
-- TCLayer 3.8.1-beta.14: the pattern that reads Trinkets slot group names is compiled once instead of on every check of an accessory tag, with the same result. While EMI loads, these checks ran millions of times.
-- New `config/cmh_tweaks/tweaks.properties`, with one switch for each of these tweaks.
+- Weather Glass: the check it runs on every modded block 2 seconds after each join no longer prepares every block model again. The full-cube answers found while the resources load are kept for the session: they come from collision shapes, which resource packs do not change. With MoreCulling and ModernFix, this check froze the game for about 30 seconds after joining; in the modpack, it now takes about 60 ms.
+- TCLayer 3.8.1-beta.14: the pattern that reads Trinkets slot group names is compiled once instead of on every check of an accessory tag, with the same result. While EMI reloads after a join, these checks ran millions of times: in the modpack, they now make about 2.8 GB fewer short-lived allocations. With this and the Weather Glass fix, EMI now finishes reloading in about 70 seconds instead of 110.
+- New `config/cmh_tweaks/tweaks.properties`, with one switch for each of these two tweaks.
 
 ## 1.1.0
 

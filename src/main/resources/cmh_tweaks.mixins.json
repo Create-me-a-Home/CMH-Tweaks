@@ -15,9 +15,7 @@
     "EntryFadeRendererMixin",
     "PanoramaAlignMixin",
     "WeatherGlassShapeMixin",
-    "TclayerGroupInfoMixin",
-    "AccessoriesSlotCacheMixin",
-    "TagSyncMixin"
+    "TclayerGroupInfoMixin"
   ],
   "injectors": {
     "defaultRequire": 0

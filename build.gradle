@@ -20,9 +20,6 @@ dependencies {
     modCompileOnly 'maven.modrinth:aether:d0gCQ3in'
     modCompileOnly 'maven.modrinth:immersive-panoramas:X5JESBhv'
     modCompileOnly 'maven.modrinth:create-fabric:HAqwA6X1'
-    // Accessories (mods/accessories.pw.toml) and Fabric API's TriState: the types of the slot validator that is cached.
-    modCompileOnly 'maven.modrinth:accessories:mee7rWXz'
-    modCompileOnly 'net.fabricmc.fabric-api:fabric-api-base:0.4.31+1802ada577'
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
