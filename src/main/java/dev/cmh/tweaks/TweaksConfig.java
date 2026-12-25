@@ -10,14 +10,12 @@ import java.nio.file.Path;
 import java.util.Properties;
 
 /** One switch per tweak, in config/cmh_tweaks/tweaks.properties, read once at startup. */
-public record TweaksConfig(boolean weatherGlassShapeCache, boolean foliageJoinBudget, boolean holdUntilEmiLoaded,
-                           boolean tclayerRegexFix, boolean accessoriesSlotCache) {
+public record TweaksConfig(boolean weatherGlassShapeCache, boolean holdUntilEmiLoaded, boolean tclayerRegexFix,
+                           boolean accessoriesSlotCache) {
     private static final String DEFAULT_FILE = """
             # CMH Tweaks: one switch per tweak, true or false. Restart the game after a change.
             # Weather Glass: remember which blocks are full cubes, instead of preparing every model again after each join.
             weatherGlassShapeCache=true
-            # Interactive Foliage 2.3: at most 4 ms of foliage work per frame, from the join until 30 s after the entry fade.
-            foliageJoinBudget=true
             # EMI: keep "Loading terrain" until EMI has finished loading, 15 s more at most.
             holdUntilEmiLoaded=false
             # TCLayer 3.8.1-beta.14: compile its slot group name pattern once, instead of on every accessory tag check.
@@ -44,8 +42,7 @@ public record TweaksConfig(boolean weatherGlassShapeCache, boolean foliageJoinBu
         } catch (IOException e) {
             LoggerFactory.getLogger("CMH Tweaks").warn("Could not read {}, using the defaults", file, e);
         }
-        return new TweaksConfig(flag(properties, "weatherGlassShapeCache", true),
-                flag(properties, "foliageJoinBudget", true), flag(properties, "holdUntilEmiLoaded", false),
+        return new TweaksConfig(flag(properties, "weatherGlassShapeCache", true), flag(properties, "holdUntilEmiLoaded", false),
                 flag(properties, "tclayerRegexFix", true), flag(properties, "accessoriesSlotCache", true));
     }
 
