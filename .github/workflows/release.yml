@@ -66,7 +66,8 @@ jobs:
             | jq --arg v "$VERSION" '[.[] | select(.version_number == $v)] | length')
           if [ "$existing" != "0" ]; then echo "Modrinth: $VERSION existe deja, ignore."; exit 0; fi
           # Dependances de la version sur Modrinth (required, optional, incompatible, embedded) :
-          # YhmgMVyu = The Aether, AMCbgyVw = Tips, XiC6HzoU = Gliders, bZgeDzN8 = Stellarity, U4f1Udr7 = Immersive Panoramas
+          # YhmgMVyu = The Aether, AMCbgyVw = Tips, XiC6HzoU = Gliders, bZgeDzN8 = Stellarity, U4f1Udr7 = Immersive Panoramas,
+          # dssQIXdp = Ember's Atlas, Xbc0uyRg = Create Fabric
           data=$(jq -n --arg p "$MODRINTH_PROJECT_ID" --arg v "$VERSION" --arg t "$TYPE" --rawfile c release-notes.md '{
             project_id: $p, name: $v, version_number: $v, changelog: $c,
             game_versions: ["1.20.1"], loaders: ["fabric"], version_type: $t, featured: true,
@@ -75,9 +76,13 @@ jobs:
               {project_id: "AMCbgyVw", dependency_type: "optional"},
               {project_id: "XiC6HzoU", dependency_type: "optional"},
               {project_id: "bZgeDzN8", dependency_type: "optional"},
-              {project_id: "U4f1Udr7", dependency_type: "optional"}
+              {project_id: "U4f1Udr7", dependency_type: "optional"},
+              {project_id: "dssQIXdp", dependency_type: "optional"},
+              {project_id: "Xbc0uyRg", dependency_type: "optional"}
             ],
             file_parts: ["file"], primary_file: "file"}')
-          curl -fsS -X POST "$api/version" -H "Authorization: $MODRINTH_TOKEN" \
-            -F "data=$data;type=application/json" -F "file=@$FILE;type=application/java-archive" \
-            | jq '{id, version_number}'
+          # Pas -F "data=$data" : curl coupe une valeur de formulaire au premier ";", que le changelog peut contenir.
+          printf '%s' "$data" > data.json
+          curl -sS --fail-with-body -X POST "$api/version" -H "Authorization: $MODRINTH_TOKEN" \
+            -F "data=<data.json;type=application/json" -F "file=@$FILE;type=application/java-archive" \
+            | jq '{id, version_number, error, description}'
