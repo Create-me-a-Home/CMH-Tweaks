@@ -13,7 +13,10 @@
     "CreateStationMarkersMixin",
     "EntryFadeClientMixin",
     "EntryFadeRendererMixin",
-    "PanoramaAlignMixin"
+    "PanoramaAlignMixin",
+    "WeatherGlassShapeMixin",
+    "ModelReloadMixin",
+    "InteractiveFoliageBudgetMixin"
   ],
   "injectors": {
     "defaultRequire": 0

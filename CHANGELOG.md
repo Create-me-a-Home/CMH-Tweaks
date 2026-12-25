@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Weather Glass: the check it runs on every modded block 2 seconds after each join no longer prepares every block model again. The full-cube answers are kept for the session and forgotten when the models reload (F3+T, resource pack change). With MoreCulling and ModernFix, this check froze the game for up to 30 seconds after joining.
+- Interactive Foliage 2.3: from the join until 30 seconds after the entry fade, its foliage work gets at most 4 ms per frame instead of up to 16 ms.
+- EMI: a new switch, `holdUntilEmiLoaded` (off by default), keeps "Loading terrain" until EMI has finished loading, 15 seconds more at most.
+- New `config/cmh_tweaks/tweaks.properties`, with one switch for each of these tweaks.
+
 ## 1.1.1
 
 - Joining a world or server: "Loading terrain" now stays until the terrain around the player is built, 15 seconds more at most, so the chunks are no longer seen loading under the fade. With Immersive Panoramas, the connection screens keep its panorama instead of the dirt background; back in the world you left last, the panorama turns to where you look before fading into the world.
