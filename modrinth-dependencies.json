@@ -1,0 +1,11 @@
+{
+  "dependencies": [
+    {"name": "The Aether", "project_id": "YhmgMVyu", "version_id": null, "dependency_type": "optional"},
+    {"name": "Tips", "project_id": "AMCbgyVw", "version_id": null, "dependency_type": "optional"},
+    {"name": "Gliders", "project_id": "XiC6HzoU", "version_id": null, "dependency_type": "optional"},
+    {"name": "Stellarity", "project_id": "bZgeDzN8", "version_id": null, "dependency_type": "optional"},
+    {"name": "Immersive Panoramas", "project_id": "U4f1Udr7", "version_id": null, "dependency_type": "optional"},
+    {"name": "Ember's Atlas", "project_id": "dssQIXdp", "version_id": null, "dependency_type": "optional"},
+    {"name": "Create Fabric", "project_id": "Xbc0uyRg", "version_id": null, "dependency_type": "optional"}
+  ]
+}
