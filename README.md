@@ -4,15 +4,19 @@ Small client-side fixes for mods of the [Create Me a Home](https://modrinth.com/
 
 - performance patches, such as skipping a second full resource reload at startup;
 - Stellarity leather armour textures without CIT Resewn;
-- model rotations at any angle, for resource packs made for newer Minecraft versions.
+- model rotations at any angle, for resource packs made for newer Minecraft versions;
+- icon packs made for Xaero's Minimap, shown on Ember's Atlas;
+- Create stations as Ember's Atlas markers.
 
 Each patch keeps the original mod's behaviour, and is skipped when that mod is absent.
 
 ## Supported mods
 
 - **The Aether**, with **Tips**: avoids an unnecessary resource reload when the active pack list has not changed.
-- **Gliders**: avoids searching accessory slots when the entity is on the ground or in water.
+- **Gliders**: avoids searching accessory slots when the entity is on the ground or in water, and for updraft particles of blocks that make no updraft.
 - **Immersive Panoramas**: keeps the vanilla background behind screens opened in a world, instead of a blur that flashes with Iris shaders. The title screen panorama is unchanged.
+- **Create**, with **Ember's Atlas**: each named Create station becomes a marker in the "Create stations" group (Ember's Atlas client API), checked every 5 seconds and refreshed when stations are added, renamed or removed, and on joining a world. Tracks and trains are not drawn: Ember's Atlas has no API for that. The markers are the player's own, so they stay if CMH Tweaks is removed; delete the group in Ember's Atlas to remove them.
+- **Ember's Atlas**: reads the mob icons of resource packs made for Xaero's Minimap (`assets/xaerominimap/entity/icon/`), and serves each one where Ember's Atlas looks for a custom icon (`assets/<namespace>/textures/radar/<mob>.png`). Nothing is written to disk: the icons follow the resource pack list and its order. A mob keeps its automatic face when its Xaero icon is drawn from the 3D model or changes with the variant (Ember's Atlas has no per-variant icon).
 - **Stellarity**: displays its leather armour textures without CIT Resewn, including with Iris shaders.
 
 Default shader settings: on the first launch, `config/cmh_tweaks/shaderpacks/*.txt` files are copied to `shaderpacks/` when the player has no settings for that shader pack yet. Settings changed in game are never overwritten.

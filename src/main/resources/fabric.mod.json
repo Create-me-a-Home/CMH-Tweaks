@@ -3,7 +3,7 @@
   "id": "cmh_tweaks",
   "version": "${version}",
   "name": "CMH Tweaks",
-  "description": "Small client fixes for other mods of Create Me a Home: performance patches, Stellarity leather armour textures without CIT, and model rotations at any angle for resource packs made for newer versions. Each patch keeps the mod's behaviour and is skipped when its mod is absent.",
+  "description": "Small client fixes for other mods of Create Me a Home: performance patches, Stellarity leather armour textures without CIT, model rotations at any angle for resource packs made for newer versions, Xaero's Minimap icon packs on Ember's Atlas, and Create stations as Ember's Atlas markers. Each patch keeps the mod's behaviour and is skipped when its mod is absent.",
   "authors": [
     "Peyrlac"
   ],

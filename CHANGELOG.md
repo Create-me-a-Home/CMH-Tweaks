@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Gliders: updraft particles first check that the block makes updrafts (fire, magma, campfires) before looking for a glider in the Curios, Trinkets and Accessories slots. When the player is in the air, these searches ran for every animated block nearby and took about 4 % of the render thread; the 1.0.0 fix only covered the player on the ground or in water.
+- Ember's Atlas: resource packs of icons made for Xaero's Minimap (Icon Xaero's, Xaero's Naturalist Icons, CMH Minimap Icons...) now show their icons on Ember's Atlas, with no conversion. Icons drawn from the 3D model or that change with the variant are left to Ember's Atlas, which cuts those faces from the mob's own texture.
+- Create and Ember's Atlas: Create stations show as markers in a "Create stations" group, on the map, the minimap and as waypoints. They follow renamed and removed stations. Create draws its train map only on Xaero's World Map, JourneyMap and FTB Chunks, and Ember's Atlas has no way yet to draw tracks or trains, so only stations are shown.
+
 ## 1.0.1
 
 - Immersive Panoramas: screens opened in a world (inventory, chests...) keep the vanilla background instead of a blur that flashed behind them with Iris shaders. The title screen panorama is unchanged.

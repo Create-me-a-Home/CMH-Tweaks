@@ -6,8 +6,13 @@
     "AetherClientMixin",
     "StellarityLeatherArmorMixin",
     "GliderUtilMixin",
+    "GliderUpdraftParticlesMixin",
     "ModelRotationAngleMixin",
-    "ImmersivePanoramasMixin"
+    "ImmersivePanoramasMixin",
+    "XaeroIconsForEmbersAtlasMixin",
+    "CreateStationMarkersMixin",
+    "EntryFadeClientMixin",
+    "EntryFadeRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 0

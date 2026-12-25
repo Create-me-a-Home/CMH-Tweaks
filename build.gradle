@@ -15,10 +15,17 @@ dependencies {
     mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
     modImplementation 'net.fabricmc:fabric-loader:0.16.0'
     // Patched mods, same versions as the pack (mods/gliders.pw.toml, mods/aether.pw.toml, mods/immersive-panoramas.pw.toml); only the mixin processor reads them.
+    // Create (mods/create-fabric.pw.toml): its track network is read for the station markers.
     modCompileOnly 'maven.modrinth:gliders:ELhbZNsE'
     modCompileOnly 'maven.modrinth:aether:d0gCQ3in'
     modCompileOnly 'maven.modrinth:immersive-panoramas:RjvgWJHM'
+    modCompileOnly 'maven.modrinth:create-fabric:HAqwA6X1'
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
+
+test { useJUnitPlatform() }
 
 processResources {
     inputs.property 'version', project.version
