@@ -1,5 +1,6 @@
 package dev.cmh.tweaks.mixin;
 
+import dev.cmh.tweaks.AccessoriesSlotCache;
 import dev.cmh.tweaks.EntryFadeFrame;
 import dev.cmh.tweaks.FoliageBudget;
 import dev.cmh.tweaks.PanoramaAlign;
@@ -34,6 +35,7 @@ public abstract class EntryFadeClientMixin {
     private void cmh$armEntryFade(ClientWorld newWorld, CallbackInfo ci) {
         EntryFadeFrame.FADE.onJoinWorld(this.world == null, FabricLoader.getInstance().isModLoaded("smoothloadingscreen"));
         FoliageBudget.JOIN.onJoinWorld(Util.getMeasuringTimeMs());
+        AccessoriesSlotCache.onTagsChanged();
     }
 
     @Inject(method = "disconnect(Lnet/minecraft/client/gui/screen/Screen;)V", at = @At("HEAD"))

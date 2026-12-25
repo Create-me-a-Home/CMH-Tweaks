@@ -1,6 +1,5 @@
 package dev.cmh.tweaks;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.Map;
@@ -13,26 +12,23 @@ class GlassShapesTest {
     private final Object glass = new Object();
     private final Object stone = new Object();
 
-    @BeforeEach
-    void forgetEverything() {
-        GlassShapes.onModelsReloaded();
-    }
-
     @Test
     void unknownStateIsAskedToWeatherGlass() {
         assertNull(GlassShapes.whole(glass));
     }
 
     @Test
-    void remembersEachStateUntilTheModelsReload() {
+    void theScanDuringLoadingServesTheScanAfterTheJoin() {
+        GlassShapes.scanStarted();
+        GlassShapes.whole(glass);
         GlassShapes.remember(glass, true);
+        GlassShapes.whole(stone);
         GlassShapes.remember(stone, false);
+        // the resources finish loading, then the player joins: nothing is forgotten in between
+        GlassShapes.scanStarted();
         assertEquals(Boolean.TRUE, GlassShapes.whole(glass));
         assertEquals(Boolean.FALSE, GlassShapes.whole(stone));
-
-        GlassShapes.onModelsReloaded();
-        assertNull(GlassShapes.whole(glass), "with MoreCulling, the shape follows the model of the resource pack");
-        assertNull(GlassShapes.whole(stone));
+        assertTrue(GlassShapes.scanDone(Map.of()).contains("2 shapes asked (2 kept)"));
     }
 
     @Test
