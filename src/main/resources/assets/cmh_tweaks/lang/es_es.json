@@ -1,0 +1,12 @@
+{
+  "key.cmh_tweaks.command_slash": "Abrir comando en el chat (2.ª tecla)",
+  "cmh.kc.deplacement": "Movimiento",
+  "cmh.kc.vehicules": "Vehículos",
+  "cmh.kc.carte": "Mapa y misiones",
+  "cmh.kc.tchat": "Chat y voz",
+  "cmh.kc.inventaire": "Inventario",
+  "cmh.kc.construction": "Construcción",
+  "cmh.kc.capacites": "Habilidades",
+  "cmh.kc.instruments": "Instrumentos",
+  "cmh.kc.technique": "Técnico"
+}

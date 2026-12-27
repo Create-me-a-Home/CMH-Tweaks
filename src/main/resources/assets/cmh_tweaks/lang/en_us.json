@@ -1,0 +1,12 @@
+{
+  "key.cmh_tweaks.command_slash": "Open Command (second key)",
+  "cmh.kc.deplacement": "Movement",
+  "cmh.kc.vehicules": "Vehicles",
+  "cmh.kc.carte": "Map & quests",
+  "cmh.kc.tchat": "Chat & voice",
+  "cmh.kc.inventaire": "Inventory",
+  "cmh.kc.construction": "Building",
+  "cmh.kc.capacites": "Abilities",
+  "cmh.kc.instruments": "Instruments",
+  "cmh.kc.technique": "Technical"
+}
