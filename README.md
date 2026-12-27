@@ -1,4 +1,4 @@
-# CMH Tweaks
+# ![CMH Tweaks](docs/images/title.png)
 
 Small client-side fixes for mods of the [Create Me a Home](https://modrinth.com/modpack/create-me-a-home) modpack (Fabric, Minecraft 1.20.1):
 
