@@ -16,7 +16,14 @@
     "PanoramaAlignMixin",
     "WeatherGlassShapeMixin",
     "TclayerGroupInfoMixin",
-    "TipsTopLeftMixin"
+    "TipsTopLeftMixin",
+    "SlashCommandOptionsMixin",
+    "SlashCommandClientMixin",
+    "KeybindAtlasCategoryNameMixin",
+    "KeybindAtlasCategorySaveMixin",
+    "KeybindAtlasLayoutMixin",
+    "UniLibTranslationMixin",
+    "BiomeParticleWeatherLightningMixin"
   ],
   "injectors": {
     "defaultRequire": 0

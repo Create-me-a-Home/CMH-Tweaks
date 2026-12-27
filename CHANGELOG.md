@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.2
+
+- A second key to open the command line: *Open Command (second key)*, in the Multiplayer category of the controls, on "/" by default. The modpack can then put vanilla *Open Command* on the key that types ":" on AZERTY keyboards while QWERTY keeps "/". Unbind it to turn it off.
+- Keybind Atlas: a category whose name is a CMH Tweaks language key (`cmh.kc.*`) shows its name in the game language (English, French, Spanish), and Keybind Atlas keeps saving the key, so the name follows a later change of language. Other category names do not change.
+- Keybind Atlas: on the first launch, a French or Belgian AZERTY keyboard is recognised and drawn instead of US QWERTY. This happens once, and a layout already set in `keybindatlas-client.toml` is never replaced.
+- UniLib 1.2.1, the library of CraftPresence: language files written in compact JSON, with no space after the colon, are read correctly, and an empty value no longer stops the reading. A value UniLib cannot cut, such as a list or a value on the next line, is read as empty instead. The log says « UniLib translation fix active » once the fix runs. Until now, CraftPresence showed the translation keys of the Discord status instead of their text.
+- Biome Particle Weather 5.2.4: in single player, lightning no longer creates its particles from the server thread. Neruina suspended the lightning bolt each time. The particles still show, created by the client.
+
 ## 1.2.1
 
 - Tips 12.1: the tips of loading screens show at the top left instead of the bottom left. A new switch, `tipsTopLeft`, turns this off.
