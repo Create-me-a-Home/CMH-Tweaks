@@ -8,7 +8,8 @@ Small client-side fixes for mods of the [Create Me a Home](https://modrinth.com/
 - icon packs made for Xaero's Minimap, shown on Ember's Atlas;
 - Create stations as Ember's Atlas markers;
 - a fade from the loading screen into the world when joining;
-- less work right after joining a world, with Weather Glass and TCLayer.
+- less work right after joining a world, with Weather Glass and TCLayer;
+- loading-screen tips at the top left.
 
 Each patch keeps the original mod's behaviour, and is skipped when that mod is absent.
 
@@ -17,6 +18,7 @@ Each patch keeps the original mod's behaviour, and is skipped when that mod is a
 - **The Aether**, with **Tips**: avoids an unnecessary resource reload when the active pack list has not changed.
 - **Gliders**: avoids searching accessory slots when the entity is on the ground or in water, and for updraft particles of blocks that make no updraft.
 - **TCLayer** 3.8.1-beta.14: compiles once the pattern it uses to read Trinkets slot group names, instead of on every call, with the same result. It runs for every check of an accessory tag, so millions of times while EMI loads: in the modpack, about 2.8 GB fewer short-lived allocations each time EMI reloads. Other versions are left alone.
+- **Tips** 12.1: shows the tips of loading screens at the top left instead of the bottom left, with the same width and text. Tips places them from the screen height, so CMH Tweaks hands it the height that puts the tip 10 pixels from the top. Other versions are left alone; `tipsTopLeft=false` turns this off.
 - **Weather Glass**: remembers for the whole session which blocks are full cubes. Weather Glass checks every modded block while the resources load, then again 2 seconds after each join. After a join, each check made ModernFix rebuild the block's shape cache, where MoreCulling asks for its model, which froze the game for about 30 seconds; in the modpack, that check now takes about 60 ms. The answer comes from the block's collision shape, which resource packs do not change, so the answers found while the resources load serve every later check. A mod that changes its collision shapes without a restart keeps its old answer until the game restarts; `weatherGlassShapeCache=false` turns this off.
 - **Immersive Panoramas**: keeps the vanilla background behind screens opened in a world, instead of a blur that flashes with Iris shaders. The title screen panorama is unchanged.
 - **Create**, with **Ember's Atlas**: each named Create station becomes a marker in the "Create stations" group (Ember's Atlas client API), checked every 5 seconds and refreshed when stations are added, renamed or removed, and on joining a world. Tracks and trains are not drawn: Ember's Atlas has no API for that. The markers are the player's own, so they stay if CMH Tweaks is removed; delete the group in Ember's Atlas to remove them.
@@ -25,7 +27,7 @@ Each patch keeps the original mod's behaviour, and is skipped when that mod is a
 
 Default shader settings: on the first launch, `config/cmh_tweaks/shaderpacks/*.txt` files are copied to `shaderpacks/` when the player has no settings for that shader pack yet. Settings changed in game are never overwritten.
 
-Switches: `config/cmh_tweaks/tweaks.properties`, written on the first launch, has one `true` or `false` line for each tweak above that can be turned off: `weatherGlassShapeCache` and `tclayerRegexFix`. Restart the game after a change.
+Switches: `config/cmh_tweaks/tweaks.properties`, written on the first launch, has one `true` or `false` line for each tweak above that can be turned off: `weatherGlassShapeCache`, `tclayerRegexFix` and `tipsTopLeft`. Restart the game after a change. When a new version adds a switch, it is added at the end of the file, on by default, and the other lines are kept.
 
 Entry fade: on the first world of a connection, "Loading terrain" stays until the terrain around the player is built: Sodium has no section left to build and the chunks within 3 of the player have arrived (fewer when the view distance is shorter), for half a second, 15 seconds past vanilla's close at most. That limit is checked on game ticks: when another mod freezes the game right after the join, the screen stays until the game runs again. With Immersive Panoramas, the connection screens keep its panorama. When you rejoin the world you left last, the panorama then turns in 1.2 seconds to where you look, the short way round. Last, the image fades into the world, HUD included, in one second. Portals, respawns and dimension changes keep the vanilla cut. The fade is off when Smooth Loading Screen is installed, which has its own transition.
 
@@ -56,3 +58,5 @@ GNU GPL v3, see [LICENSE](LICENSE), with additional terms in [NOTICE](NOTICE): f
 Weather Glass is by DuffoPuffo, under the PolyForm Shield 1.0.0 licence; CMH Tweaks ships none of its code. Required Notice: Copyright (c) 2026 DuffoPuffo (https://www.curseforge.com/minecraft/mc-mods/weather-glass)
 
 TCLayer (Trinkets Compat Layer for Accessories) is by Blodhgarm (Dragon-Seeker), under the MIT licence; CMH Tweaks ships none of its code.
+
+Tips is by Darkhax, under the LGPL 2.1; CMH Tweaks ships none of its code.

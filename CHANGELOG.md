@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1
+
+- Tips 12.1: the tips of loading screens show at the top left instead of the bottom left. A new switch, `tipsTopLeft`, turns this off.
+- `tweaks.properties`: a file written by an older version gets the switches it lacks, each with its comment and on by default. The lines already there do not change.
+
 ## 1.2.0
 
 - Joining a world or server: "Loading terrain" now stays until the terrain around the player is built, 15 seconds more at most, so the chunks are no longer seen loading under the fade. With Immersive Panoramas, the connection screens keep its panorama instead of the dirt background; back in the world you left last, the panorama turns to where you look before fading into the world.

@@ -15,7 +15,8 @@
     "EntryFadeRendererMixin",
     "PanoramaAlignMixin",
     "WeatherGlassShapeMixin",
-    "TclayerGroupInfoMixin"
+    "TclayerGroupInfoMixin",
+    "TipsTopLeftMixin"
   ],
   "injectors": {
     "defaultRequire": 0
