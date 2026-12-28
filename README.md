@@ -44,11 +44,11 @@ The model-rotation patch also supports resource packs that use angles outside th
 
 ## Works well with
 
-- [Ember's Atlas](https://modrinth.com/mod/embers-atlas): for Create stations as map markers, and the mob icons of resource packs made for Xaero's Minimap.
-- [Immersive Panoramas](https://modrinth.com/mod/immersive-panoramas): for its panorama behind the connection screens, turned to where you look when you rejoin a world.
-- [Keybind Atlas](https://modrinth.com/mod/keybind-atlas): for categories named in the game language, and French or Belgian AZERTY keyboards recognised on the first launch.
-- [Tips](https://modrinth.com/mod/tips): for loading-screen tips at the top left.
-- [Stellarity](https://modrinth.com/mod/stellarity): for its leather armour textures without CIT Resewn.
+- **Ember's Atlas** ([Modrinth](https://modrinth.com/mod/embers-atlas)): for Create stations as map markers, and the mob icons of resource packs made for Xaero's Minimap.
+- **Immersive Panoramas** ([Modrinth](https://modrinth.com/mod/immersive-panoramas), [GitHub](https://github.com/ersidev/ImmersivePanoramas)): for its panorama behind the connection screens, turned to where you look when you rejoin a world.
+- **Keybind Atlas** ([Modrinth](https://modrinth.com/mod/keybind-atlas)): for categories named in the game language, and French or Belgian AZERTY keyboards recognised on the first launch.
+- **Tips** ([Modrinth](https://modrinth.com/mod/tips), [GitHub](https://github.com/Darkhax-Minecraft/Tips)): for loading-screen tips at the top left.
+- **Stellarity** ([Modrinth](https://modrinth.com/mod/stellarity), [GitHub](https://github.com/Prismatic-Shards/Stellarity)): for its leather armour textures without CIT Resewn.
 
 ## Building
 
