@@ -37,3 +37,11 @@ Switches: `config/cmh_tweaks/tweaks.properties`, written on the first launch, ha
 Entry fade: on the first world of a connection, "Loading terrain" stays until the terrain around the player is built: Sodium has no section left to build and the chunks within 3 of the player have arrived (fewer when the view distance is shorter), for half a second, 15 seconds past vanilla's close at most. That limit is checked on game ticks: when another mod freezes the game right after the join, the screen stays until the game runs again. With Immersive Panoramas, the connection screens keep its panorama. When you rejoin the world you left last, the panorama then turns in 1.2 seconds to where you look, the short way round. Last, the image fades into the world, HUD included, in one second. Portals, respawns and dimension changes keep the vanilla cut. The fade is off when Smooth Loading Screen is installed, which has its own transition.
 
 The model-rotation patch also supports resource packs that use angles outside the vanilla 1.20.1 limits; it is not specific to a mod.
+
+## Works well with
+
+- [Ember's Atlas](https://modrinth.com/mod/embers-atlas): for Create stations as map markers, and the mob icons of resource packs made for Xaero's Minimap.
+- [Immersive Panoramas](https://modrinth.com/mod/immersive-panoramas): for its panorama behind the connection screens, turned to where you look when you rejoin a world.
+- [Keybind Atlas](https://modrinth.com/mod/keybind-atlas): for categories named in the game language, and French or Belgian AZERTY keyboards recognised on the first launch.
+- [Tips](https://modrinth.com/mod/tips): for loading-screen tips at the top left.
+- [Stellarity](https://modrinth.com/mod/stellarity): for its leather armour textures without CIT Resewn.
